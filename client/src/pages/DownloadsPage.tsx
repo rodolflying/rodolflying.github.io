@@ -186,7 +186,7 @@ const DownloadsPageContent = () => {
 };
 
 const DownloadsPage = () => (
-  <Layout page="downloads">
+  <Layout page="downloads" noindex>
     <DownloadsPageContent />
   </Layout>
 );

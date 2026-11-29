@@ -263,7 +263,7 @@ function ConsoleView({ ops, color, areaId }: { ops: AreaOps; color: string; area
       <div ref={boxRef} className="h-56 overflow-y-auto px-4 pb-4 font-mono text-xs space-y-1.5" aria-live="off">
         {lines.map((l) => (
           <div key={l.id} className="flex flex-wrap sm:flex-nowrap gap-x-2 leading-relaxed">
-            <span className="text-slate-500 flex-shrink-0">[{l.time}]</span>
+            <span className="text-ink-3 flex-shrink-0">[{l.time}]</span>
             <span className="flex-shrink-0 font-bold" style={{ color }}>[{l.proc}]</span>
             <span className={`w-full sm:w-auto ${levelClass(l.level)}`}>{l.text[language]}</span>
           </div>

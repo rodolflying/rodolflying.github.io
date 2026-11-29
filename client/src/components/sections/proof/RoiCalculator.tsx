@@ -114,7 +114,7 @@ export const RoiCalculator = () => {
             <input type="range" min="1" max="30" step="1" value={teamSize} onChange={(e) => setTeamSize(parseInt(e.target.value))} className={slider} />
           </label>
 
-          <label className="block">
+          <div>
             <span className="flex justify-between items-baseline gap-4 mb-2 text-sm">
               <span className="inline-flex items-center gap-2 text-slate-200"><Wallet className="w-4 h-4 text-star" aria-hidden="true" />{c.rateLabel}</span>
               <span className="num font-mono font-semibold text-white whitespace-nowrap">{money(hourlyRate)}</span>
@@ -125,6 +125,7 @@ export const RoiCalculator = () => {
               max={currency === 'CLP' ? 60000 : 80}
               step={currency === 'CLP' ? 1000 : 1}
               value={hourlyRate}
+              aria-label={c.rateLabel}
               onChange={(e) => setHourlyRate(parseFloat(e.target.value))}
               className={slider}
             />
@@ -141,7 +142,7 @@ export const RoiCalculator = () => {
                 </button>
               ))}
             </span>
-          </label>
+          </div>
         </div>
       </div>
 
@@ -164,7 +165,7 @@ export const RoiCalculator = () => {
 
         <div className="mt-8 pt-6 border-t border-night-line flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
           <p className="font-display text-xl font-bold text-white">{c.question}</p>
-          <CtaLink href="/contact?service=diagnostico">{c.cta}</CtaLink>
+          <CtaLink href={`/contact?service=diagnostico&horas=${hoursPerDay}&personas=${teamSize}&costo=${hourlyRate}&moneda=${currency}`}>{c.cta}</CtaLink>
         </div>
       </div>
     </div>

@@ -7,7 +7,7 @@ import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 import { useMutation } from '@tanstack/react-query';
 import { ContactMessage } from '@/types';
-import { Mail, Phone, Linkedin, Github, type LucideIcon } from 'lucide-react';
+import { Mail, MessageCircle, Linkedin, Github, type LucideIcon } from 'lucide-react';
 import { ctaClass } from '@/components/ui/headers';
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
@@ -84,6 +84,18 @@ const SERVICE_SUBJECTS: Record<string, { es: string; en: string }> = {
   automatizacion: { es: 'Cotización de automatización de procesos', en: 'Process automation quote' },
 };
 
+// The ROI calculator sends its numbers (?horas=&personas=&costo=&moneda=); start the message with them.
+const messageFromQuery = (language: 'es' | 'en') => {
+  const q = new URLSearchParams(window.location.search);
+  const [hours, people, rate] = ['horas', 'personas', 'costo'].map((k) => Number(q.get(k)));
+  if (![hours, people, rate].every((v) => Number.isFinite(v) && v > 0)) return '';
+  const cur = q.get('moneda') === 'USD' ? 'USD' : 'CLP';
+  const n = (v: number) => v.toLocaleString(language === 'es' ? 'es-CL' : 'en-US');
+  return language === 'es'
+    ? `Hola. En la calculadora estimé que ${n(people)} ${people === 1 ? 'persona dedica' : 'personas dedican'} ${n(hours)} horas al día a una tarea repetitiva, con un costo hora de ${n(rate)} ${cur}. La tarea es: `
+    : `Hi. In the calculator I estimated that ${n(people)} ${people === 1 ? 'person spends' : 'people spend'} ${n(hours)} hours a day on a repetitive task, at ${n(rate)} ${cur} per hour. The task is: `;
+};
+
 const subjectFromQuery = (language: 'es' | 'en') => {
   const service = new URLSearchParams(window.location.search).get('service');
   return (service && SERVICE_SUBJECTS[service]?.[language]) || '';
@@ -107,7 +119,7 @@ const Contact = () => {
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(makeContactSchema(t)),
-    defaultValues: { subject: subjectFromQuery(language), consent: false },
+    defaultValues: { subject: subjectFromQuery(language), message: messageFromQuery(language), consent: false },
   });
 
   const contactMutation = useMutation({
@@ -127,7 +139,6 @@ const Contact = () => {
     },
     onError: () => {
       // Never surface raw server/network text; always the translated message.
-      // TODO copy: contact.error_message could also offer WhatsApp as the fallback channel.
       track('contact_submit_error');
       toast({
         title: t('contact.error_title'),
@@ -149,19 +160,19 @@ const Contact = () => {
     'aria-invalid': errors[name] ? true : undefined,
     'aria-describedby': errors[name] ? `${name}-error` : undefined,
     className: `w-full px-4 py-3 bg-night border rounded-lg text-ink transition-colors ${
-      errors[name] ? 'border-danger' : 'border-line hover:border-ink-3/60'
+      errors[name] ? 'border-danger' : 'border-ink-3/60 hover:border-ink-3'
     }`,
     ...register(name),
   });
 
   const fieldError = (name: FieldName) =>
     errors[name] && (
-      <p id={`${name}-error`} className="mt-1.5 text-sm text-danger">{errors[name]?.message}</p>
+      <p id={`${name}-error`} role="alert" className="mt-1.5 text-sm text-danger">{errors[name]?.message}</p>
     );
 
   const channels: Array<{ Icon: LucideIcon; label: string; href: string; text: string; external?: boolean }> = [
     { Icon: Mail, label: t('contact.email_label'), href: 'mailto:rodolfo.antonio.sep@gmail.com', text: 'rodolfo.antonio.sep@gmail.com' },
-    { Icon: Phone, label: t('contact.phone_label'), href: 'https://wa.me/56956632620', text: '+56 9 5663 2620', external: true },
+    { Icon: MessageCircle, label: 'WhatsApp', href: `https://wa.me/56956632620?text=${encodeURIComponent(t('contact.whatsapp_text'))}`, text: '+56 9 5663 2620', external: true },
     { Icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/rodolfo-sepulveda-847532135/', text: 'rodolfo-sepulveda-847532135', external: true },
     { Icon: Github, label: 'GitHub', href: 'https://github.com/rodolflying', text: 'rodolflying', external: true },
   ];

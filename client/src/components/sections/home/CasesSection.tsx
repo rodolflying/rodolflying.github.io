@@ -161,7 +161,7 @@ const CasesSection = ({ featuredOnly = false }: CasesSectionProps) => {
 
         {/* What the two labels mean, next to where they first appear */}
         <p className="mb-10 flex max-w-2xl items-start gap-2 text-sm text-slate-400 text-pretty">
-          <Info className="mt-0.5 h-4 w-4 flex-shrink-0 text-slate-500" aria-hidden="true" />
+          <Info className="mt-0.5 h-4 w-4 flex-shrink-0 text-ink-3" aria-hidden="true" />
           {t('cases.attribution_note')}
         </p>
 

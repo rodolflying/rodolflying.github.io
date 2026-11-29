@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -191,7 +190,11 @@ tr.is-reading td { background-color: rgba(71, 229, 194, 0.09); }
 }
 .prose-star > * + * { margin-top: 1.25em; }
 .prose-star p,
-.prose-star li { text-align: justify; hyphens: manual; }
+.prose-star li { hyphens: manual; }
+@media (min-width: 640px) {
+  .prose-star p,
+  .prose-star li { text-align: justify; }
+}
 .prose-star h2,
 .prose-star h3 {
   font-family: 'Space Grotesk', Inter, system-ui, sans-serif;

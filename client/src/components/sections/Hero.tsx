@@ -30,7 +30,7 @@ const Hero = () => {
             {/* The page's one authored entrance is the star on the right; the title simply appears. */}
             <motion.h1
               className="font-display font-bold text-white tracking-tight leading-[1.08] text-4xl sm:text-5xl lg:text-6xl mb-6"
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6 }}
             >
@@ -39,7 +39,7 @@ const Hero = () => {
             </motion.h1>
 
             <motion.p
-              className="text-slate-300 text-lg leading-relaxed max-w-2xl mb-8 text-justify hyphens-auto"
+              className="text-slate-300 text-lg leading-relaxed max-w-2xl mb-8 text-left sm:text-justify hyphens-auto"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25, duration: 0.6 }}
@@ -86,7 +86,7 @@ const Hero = () => {
           </div>
 
           <motion.div
-            className="lg:col-span-5 relative order-first lg:order-none"
+            className="lg:col-span-5 relative"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1 }}

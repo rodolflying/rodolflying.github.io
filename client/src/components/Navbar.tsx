@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: '/', label: 'navbar.home' },
   { href: '/services', label: 'navbar.services' },
   { href: '/projects', label: 'navbar.projects' },
-  { href: '/blog', label: 'navbar.blog' },
+  { href: '/blog/', label: 'navbar.blog' },
   { href: '/about', label: 'navbar.about' },
   { href: '/contact', label: 'navbar.contact' },
 ];
@@ -53,7 +53,7 @@ const Navbar = () => {
     <nav className="fixed top-0 w-full bg-night/95 backdrop-blur-md z-50 border-b border-line">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-3">
-          <Link href="/" className="flex items-center gap-2 rounded-lg">
+          <Link href="/" aria-label="Star Apps" className="flex items-center gap-2 rounded-lg">
             <img src={LOGO_SRC} alt="" width={36} height={36} className="h-9 w-9" />
             <span className="hidden min-[370px]:inline text-base min-[400px]:text-lg font-brand font-bold text-white tracking-wider whitespace-nowrap">
               STAR <span className="text-star">APPS</span>

@@ -168,7 +168,7 @@ const BlogPostPage = ({ params }: { params: { slug: string } }) => {
             <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] xl:gap-16">
               <div className="max-w-[68ch]">
                 <p className="flex items-center gap-2 text-sm text-ink-3">
-                  <Link href="/blog" className="rounded hover:text-star transition-colors">Blog</Link>
+                  <Link href="/blog/" className="rounded hover:text-star transition-colors">Blog</Link>
                   <span aria-hidden="true">/</span>
                   <span>{t(`blog.categories.${meta.category}`)}</span>
                 </p>
@@ -300,7 +300,7 @@ const BlogPostPage = ({ params }: { params: { slug: string } }) => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <h2 id="related" className="font-display text-2xl font-bold text-white">{t('blog.related')}</h2>
-              <Link href="/blog" className="inline-flex items-center gap-1.5 rounded text-sm font-semibold text-ink-2 hover:text-star transition-colors">
+              <Link href="/blog/" className="inline-flex items-center gap-1.5 rounded text-sm font-semibold text-ink-2 hover:text-star transition-colors">
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 {t('blog.back')}
               </Link>

@@ -46,7 +46,7 @@ function adminHtml(p: ContactPayload) {
 function autoreplyHtml(p: ContactPayload) {
   return `
     <p>Hola ${escapeHtml(p.name)},</p>
-    <p>Recibimos tu mensaje sobre <em>"${escapeHtml(oneLine(p.subject))}"</em>. Te responderemos dentro de las próximas 24 horas hábiles.</p>
+    <p>Recibimos tu mensaje sobre <em>"${escapeHtml(oneLine(p.subject))}"</em>. Te responderemos en un máximo de 2 días hábiles.</p>
     <p>Si es urgente, puedes escribirnos por WhatsApp: <a href="https://wa.me/56956632620">+56 9 5663 2620</a>.</p>
     <p>— Equipo Star Apps</p>
     <hr/>
