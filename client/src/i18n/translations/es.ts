@@ -281,7 +281,10 @@ export default {
       email: 'Ingresa un correo válido',
       subject: 'El asunto debe tener al menos 2 caracteres',
       message: 'El mensaje debe tener al menos 10 caracteres',
+      consent: 'Para enviar el mensaje, acepta el uso de tus datos.',
     },
+    consent_before: 'Acepto que Star Apps SpA use estos datos solo para responder mi consulta, según la',
+    consent_link: 'Política de privacidad',
   },
   seo: {
     default_title: 'Star Apps | Automatización para que tu equipo dirija',
@@ -300,6 +303,8 @@ export default {
     blog_desc: 'Guías prácticas de automatización, integración de sistemas e IA, con casos reales y código abierto. Escritas en Chile por el equipo de Star Apps.',
     contact_desc: 'Solicita un diagnóstico gratuito. Te respondemos en un máximo de 2 días hábiles.',
     portal_desc: 'Portal de clientes de Star Apps: estado de sistemas, bolsa de soporte, tickets y documentación.',
+    privacy: 'Política de privacidad',
+    privacy_desc: 'Qué datos recibe el sitio de Star Apps, para qué se usan, con qué proveedores y cómo pedir que se corrijan o borren.',
   },
   stack: {
     label: 'Tecnologías con las que trabajamos',
@@ -501,5 +506,14 @@ export default {
     rights: 'Todos los derechos reservados.',
     designed_with: 'Diseñado y desarrollado con',
     using_tech: 'usando tecnologías web modernas',
+    privacy: 'Política de privacidad',
+    cookie_prefs: 'Preferencias de cookies',
+  },
+  cookies: {
+    title: 'Aviso de cookies',
+    text: 'Con tu permiso, medimos cómo se usa el sitio (páginas, clics y grabaciones de la visita, sin lo que escribes en los campos) para mejorarlo. Si rechazas, no medimos nada.',
+    policy: 'Ver la política de privacidad',
+    accept: 'Aceptar',
+    reject: 'Rechazar',
   },
 };

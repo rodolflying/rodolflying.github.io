@@ -2,6 +2,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 import { Link } from 'wouter';
 import { Mail, Phone, MessageCircle, Linkedin, Github, PenLine } from 'lucide-react';
 import { LOGO_SRC } from './Navbar';
+import { analyticsEnabled, CONSENT_EVENT } from '@/lib/analytics';
 
 const PHONE_DISPLAY = '+56 9 5663 2620';
 const PHONE_E164 = '+56956632620';
@@ -90,6 +91,14 @@ const Footer = () => {
 
         <div className="pt-6 border-t border-line">
           <p className="text-ink-3 text-xs">© {new Date().getFullYear()} Star Apps SpA · RUT 77.373.407-0. {t('footer.rights')}</p>
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            <Link href="/privacidad" className={linkClass}>{t('footer.privacy')}</Link>
+            {analyticsEnabled && (
+              <button type="button" onClick={() => window.dispatchEvent(new Event(CONSENT_EVENT))} className={linkClass}>
+                {t('footer.cookie_prefs')}
+              </button>
+            )}
+          </p>
         </div>
       </div>
     </footer>

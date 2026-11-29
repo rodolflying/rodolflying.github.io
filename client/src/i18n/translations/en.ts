@@ -281,7 +281,10 @@ export default {
       email: 'Please enter a valid email',
       subject: 'Subject must be at least 2 characters',
       message: 'Message must be at least 10 characters',
+      consent: 'To send your message, please accept the use of your data.',
     },
+    consent_before: 'I agree that Star Apps SpA may use this data only to answer my enquiry, as described in the',
+    consent_link: 'Privacy policy',
   },
   seo: {
     default_title: 'Star Apps | Automation so your team can lead',
@@ -300,6 +303,8 @@ export default {
     blog_desc: 'Practical guides on automation, systems integration and AI, with real cases and open-source code. Written in Chile by the Star Apps team.',
     contact_desc: 'Request a free diagnosis. We reply within 2 business days.',
     portal_desc: 'Star Apps client portal: system health, support pool, tickets and documentation.',
+    privacy: 'Privacy policy',
+    privacy_desc: 'What data the Star Apps site receives, what it is used for, which providers handle it and how to have it corrected or deleted.',
   },
   stack: {
     label: 'Technologies we work with',
@@ -501,5 +506,14 @@ export default {
     rights: 'All rights reserved.',
     designed_with: 'Designed and developed with',
     using_tech: 'using modern web technologies',
+    privacy: 'Privacy policy',
+    cookie_prefs: 'Cookie preferences',
+  },
+  cookies: {
+    title: 'Cookie notice',
+    text: 'With your permission, we measure how the site is used (pages, clicks and visit recordings, without what you type in fields) to improve it. If you reject, we measure nothing.',
+    policy: 'Read the privacy policy',
+    accept: 'Accept',
+    reject: 'Reject',
   },
 };

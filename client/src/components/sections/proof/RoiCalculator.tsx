@@ -1,7 +1,8 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { Clock, Users, Wallet } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { CtaLink } from '@/components/ui/headers';
+import { track } from '@/lib/analytics';
 
 const COPY = {
   es: {
@@ -63,6 +64,16 @@ export const RoiCalculator = () => {
     setCurrency(next);
     setHourlyRate(next === 'CLP' ? 20000 : 25);
   };
+
+  // One event per visit, the first time someone moves a value (not on the first render).
+  const touched = useRef<'mount' | 'idle' | 'sent'>('mount');
+  useEffect(() => {
+    if (touched.current === 'mount') touched.current = 'idle';
+    else if (touched.current === 'idle') {
+      touched.current = 'sent';
+      track('roi_calculator_used', { currency });
+    }
+  }, [hoursPerDay, teamSize, hourlyRate, currency]);
 
   const r = useMemo(() => {
     const hours = Math.round(hoursPerDay * teamSize * WORKING_DAYS * AUTOMATABLE);

@@ -5,6 +5,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/hooks/useLanguage';
+import { pageview } from '@/lib/analytics';
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://rodolflying.github.io';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.png`;
@@ -39,6 +40,7 @@ const Layout = ({ children, page, title, description, image, noindex, type = 'we
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    pageview();
   }, [location]);
 
   return (

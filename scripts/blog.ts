@@ -298,6 +298,7 @@ async function writeSite(config: ResolvedConfig) {
     page('/projects', 'projects'),
     page('/about', 'about'),
     page('/contact', 'contact'),
+    page('/privacidad', 'privacy'),
   ];
   if (posts.length) {
     // The index lives at /blog/ (blog/index.html): hosts redirect /blog there anyway, because the posts' blog/ folder exists.

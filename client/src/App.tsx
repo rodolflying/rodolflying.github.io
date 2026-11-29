@@ -14,6 +14,8 @@ import DownloadsPage from "@/pages/DownloadsPage";
 import BlogPage from "@/pages/BlogPage";
 import BlogPostPage from "@/pages/BlogPostPage";
 import ContactPage from "@/pages/ContactPage";
+import PrivacyPage from "@/pages/PrivacyPage";
+import CookieBanner from "@/components/CookieBanner";
 
 function Router() {
   return (
@@ -27,6 +29,8 @@ function Router() {
       <Route path="/blog" component={BlogPage} />
       <Route path="/blog/:slug" component={BlogPostPage} />
       <Route path="/contact" component={ContactPage} />
+      <Route path="/privacidad" component={PrivacyPage} />
+      <Route path="/privacy"><Redirect to="/privacidad" replace /></Route>
       <Route component={NotFound} />
     </Switch>
   );
@@ -40,6 +44,7 @@ function App() {
         <LanguageProvider>
           <Router />
           <Toaster />
+          <CookieBanner />
         </LanguageProvider>
       </QueryClientProvider>
     </HelmetProvider>

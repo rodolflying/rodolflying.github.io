@@ -10,6 +10,8 @@ import { ContactMessage } from '@/types';
 import { Mail, Phone, Linkedin, Github, type LucideIcon } from 'lucide-react';
 import { ctaClass } from '@/components/ui/headers';
 import { motion } from 'framer-motion';
+import { Link } from 'wouter';
+import { track } from '@/lib/analytics';
 
 // Five-point star (the logo's shape) centred on (60, 60) for the "message sent" mark.
 const STAR_PATH = Array.from({ length: 10 }, (_, i) => {
@@ -69,6 +71,7 @@ const makeContactSchema = (t: (key: string) => string) =>
     email: z.string().trim().email({ message: t('contact.errors.email') }).max(254),
     subject: z.string().trim().min(2, { message: t('contact.errors.subject') }).max(150),
     message: z.string().trim().min(10, { message: t('contact.errors.message') }).max(5000),
+    consent: z.boolean().refine((v) => v, { message: t('contact.errors.consent') }),
     honey: z.string().optional(), // Honeypot trap
   });
 
@@ -104,7 +107,7 @@ const Contact = () => {
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(makeContactSchema(t)),
-    defaultValues: { subject: subjectFromQuery(language) },
+    defaultValues: { subject: subjectFromQuery(language), consent: false },
   });
 
   const contactMutation = useMutation({
@@ -113,6 +116,7 @@ const Contact = () => {
       return response.json();
     },
     onSuccess: () => {
+      track('contact_submit_success', { service: new URLSearchParams(window.location.search).get('service') });
       setSent(true);
       toast({
         title: t('contact.success_title'),
@@ -124,6 +128,7 @@ const Contact = () => {
     onError: () => {
       // Never surface raw server/network text; always the translated message.
       // TODO copy: contact.error_message could also offer WhatsApp as the fallback channel.
+      track('contact_submit_error');
       toast({
         title: t('contact.error_title'),
         description: t('contact.error_message'),
@@ -209,6 +214,29 @@ const Contact = () => {
                   <label htmlFor="message" className={labelClass}>{t('contact.message')}</label>
                   <textarea rows={5} {...fieldProps('message')} />
                   {fieldError('message')}
+                </div>
+
+                <div>
+                  <div className="flex items-start gap-3">
+                    <input
+                      id="consent"
+                      type="checkbox"
+                      className="mt-1 h-5 w-5 flex-shrink-0 accent-star"
+                      aria-invalid={errors.consent ? true : undefined}
+                      aria-describedby={errors.consent ? 'consent-error' : undefined}
+                      {...register('consent')}
+                    />
+                    <label htmlFor="consent" className="text-sm text-ink-2 leading-relaxed">
+                      {t('contact.consent_before')}{' '}
+                      <Link href="/privacidad" className="text-star underline underline-offset-2 hover:text-star-soft">
+                        {t('contact.consent_link')}
+                      </Link>
+                      .
+                    </label>
+                  </div>
+                  {errors.consent && (
+                    <p id="consent-error" role="alert" className="mt-1.5 text-sm text-danger">{errors.consent.message}</p>
+                  )}
                 </div>
 
                 <button type="submit" disabled={isSubmitting} className={ctaClass('primary', 'w-full')}>
